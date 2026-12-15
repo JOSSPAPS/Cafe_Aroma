@@ -1,0 +1,46 @@
+erDiagram
+    CLIENTES ||--o{ VENTAS : realiza
+    EMPLEADOS ||--o{ VENTAS : registra
+    VENTAS ||--|{ DETALLE_VENTA : contiene
+    PRODUCTOS ||--o{ DETALLE_VENTA : aparece_en
+
+    CLIENTES {
+        INT id_cliente PK
+        VARCHAR nombre
+        VARCHAR telefono
+        VARCHAR email UK
+        DATETIME fecha_registro
+        BOOLEAN activo
+    }
+    EMPLEADOS {
+        INT id_empleado PK
+        VARCHAR nombre
+        ENUM puesto
+        VARCHAR usuario UK
+        BOOLEAN activo
+    }
+    PRODUCTOS {
+        INT id_producto PK
+        VARCHAR nombre
+        ENUM categoria
+        DECIMAL precio
+        INT stock
+        BOOLEAN activo
+    }
+    VENTAS {
+        INT id_venta PK
+        DATETIME fecha
+        INT id_cliente FK
+        INT id_empleado FK
+        ENUM metodo_pago
+        DECIMAL total
+        ENUM estado
+    }
+    DETALLE_VENTA {
+        INT id_detalle PK
+        INT id_venta FK
+        INT id_producto FK
+        INT cantidad
+        DECIMAL precio_unitario
+        DECIMAL subtotal
+    }
